@@ -8,7 +8,8 @@ export type Neighborhood = {
   description: string;
   image: string;
   alt: string;
-  medianPrice: string;
+  /** Precio mediano en dólares; se muestra convertido a pesos (src/i18n/money.ts). */
+  medianPriceUsd: number;
   vibe: string[];
   commute: string;
 };
@@ -22,7 +23,7 @@ export const neighborhoods: Neighborhood[] = [
       "Bouldin sits on the quiet side of South First, ten minutes on foot from the tacos, the vintage shops and the murals everyone photographs. The streets curve, the lots are deep, and new-build moderns share fences with 1930s bungalows that refuse to leave.",
     image: img.craftsman,
     alt: "Renovated craftsman bungalow with a deep front porch shaded by oak trees",
-    medianPrice: "$1.4M",
+    medianPriceUsd: 1400000,
     vibe: ["Walkable", "Tree canopy", "Bungalows and moderns"],
     commute: "8 minutes to downtown",
   },
@@ -34,7 +35,7 @@ export const neighborhoods: Neighborhood[] = [
       "Travis Heights is what people picture when they say old Austin: hills that actually roll, a creek-side park with a spring-fed pool, and houses with real stories. It is minutes from the lake trail and Rainey Street, yet you hear owls at night.",
     image: img.bungalow,
     alt: "Historic bungalow on a tree-lined hillside street",
-    medianPrice: "$1.6M",
+    medianPriceUsd: 1600000,
     vibe: ["Historic", "Hilly", "Parks and trail"],
     commute: "6 minutes to downtown",
   },
@@ -46,7 +47,7 @@ export const neighborhoods: Neighborhood[] = [
       "A pocket of narrow streets west of downtown where cottages have been cared for by the same families for generations. Coffee at the corner, the Blanton a bike ride away, and a level of quiet you cannot find this close to the Capitol anywhere else.",
     image: img.cottage,
     alt: "White cottage with a picket fence and mature landscaping",
-    medianPrice: "$1.9M",
+    medianPriceUsd: 1900000,
     vibe: ["Historic", "Central", "Cottages"],
     commute: "5 minutes to downtown",
   },
@@ -58,7 +59,7 @@ export const neighborhoods: Neighborhood[] = [
       "Built on the old airport, Mueller was designed around front porches, pocket parks and a lake you can loop before breakfast. Every third door is a neighbor you actually know. The farmers market and the children's museum are on foot.",
     image: img.townhouse,
     alt: "Row of contemporary townhomes with front porches on a green street",
-    medianPrice: "$850K",
+    medianPriceUsd: 850000,
     vibe: ["Family", "Porches", "Parks and market"],
     commute: "12 minutes to downtown",
   },
@@ -70,7 +71,7 @@ export const neighborhoods: Neighborhood[] = [
       "East of I-35 is a grid of taquerías, galleries, breweries and studios stitched together by bike lanes. Lofts and modern duplexes sit beside shotgun houses with a fresh coat of paint. It is the most alive part of town, and still the best value close in.",
     image: img.darkModern,
     alt: "Contemporary black-clad home lit at dusk on an East Austin street",
-    medianPrice: "$720K",
+    medianPriceUsd: 720000,
     vibe: ["Creative", "Bikeable", "Lofts and duplexes"],
     commute: "7 minutes to downtown",
   },
@@ -82,7 +83,7 @@ export const neighborhoods: Neighborhood[] = [
       "Tarrytown is old money that does not need to mention it. Wide lots, brick colonials and Hill Country moderns sit under a canopy that predates the city, minutes from the lake, Casis Elementary and the Lions golf course.",
     image: img.brickColonial,
     alt: "Brick colonial home with a manicured lawn under mature oak trees",
-    medianPrice: "$2.8M",
+    medianPriceUsd: 2800000,
     vibe: ["Established", "Lakeside", "Top schools"],
     commute: "9 minutes to downtown",
   },
@@ -94,7 +95,7 @@ export const neighborhoods: Neighborhood[] = [
       "Across the river the terrain climbs, and so do the sightlines. Westlake is glass, limestone and canyon views, with Eanes ISD as the anchor. Homes here are private, generous and ten minutes from the Zilker lawn.",
     image: img.glassHouse,
     alt: "Modern glass and stone home on a wooded hillside overlooking the lake",
-    medianPrice: "$3.2M",
+    medianPriceUsd: 3200000,
     vibe: ["Views", "Privacy", "Eanes schools"],
     commute: "14 minutes to downtown",
   },
@@ -106,7 +107,7 @@ export const neighborhoods: Neighborhood[] = [
       "Dripping Springs, Wimberley and the ranch roads in between. Limestone creeks, live oaks that take three people to hug, and enough land to keep a garden, a horse or simply the quiet. Fiber internet has arrived, so the office comes with you.",
     image: img.hillCountry,
     alt: "Rolling Hill Country landscape with oak trees and a golden field at sunset",
-    medianPrice: "$1.7M",
+    medianPriceUsd: 1700000,
     vibe: ["Acreage", "Dark skies", "Creeks and oaks"],
     commute: "40 minutes to downtown",
   },

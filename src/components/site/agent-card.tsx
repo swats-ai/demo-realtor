@@ -1,12 +1,14 @@
 import Image from "next/image";
 import type { Agent } from "@/data/agents";
 import { cn } from "@/lib/cn";
+import type { Lang } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 
-export function AgentCard({ agent, compact = false }: { agent: Agent; compact?: boolean }) {
+export function AgentCard({ agent, lang, compact = false }: { agent: Agent; lang: Lang; compact?: boolean }) {
   return (
     <div className={cn("flex gap-5", compact ? "items-center" : "flex-col")}>
       <div className={cn("relative shrink-0 overflow-hidden bg-ink-2", compact ? "size-20 rounded-full" : "aspect-[4/5] w-full rounded-2xl")}>
-        <Image src={agent.image} alt={`Portrait of ${agent.name}`} fill sizes={compact ? "5rem" : "(min-width: 1024px) 25vw, 50vw"} className="object-cover" />
+        <Image src={agent.image} alt={ui[lang].a11y.portraitOf(agent.name)} fill sizes={compact ? "5rem" : "(min-width: 1024px) 25vw, 50vw"} className="object-cover" />
       </div>
       <div>
         <p className="font-display text-[1.35rem] font-medium leading-tight text-ink">{agent.name}</p>

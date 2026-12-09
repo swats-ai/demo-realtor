@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { motion, useScroll, useTransform, type MotionValue } from "framer-motion";
 import { cn } from "@/lib/cn";
 import { Lightbox, useLightbox } from "@/components/site/lightbox";
+import { useUi } from "@/i18n/lang-context";
 
 export type BrickPhoto = { src: string; alt?: string; caption?: string };
 
@@ -24,6 +25,7 @@ function Row({
   offset: number;
   onOpen: (i: number) => void;
 }) {
+  const a11y = useUi().a11y;
   // Filas nones (1ª, 3ª… → index par) viajan a la derecha; pares a la izquierda.
   const dir = index % 2 === 0 ? 1 : -1;
   const x = useTransform(progress, [0, 1], [-shift * dir, shift * dir]);
@@ -41,7 +43,7 @@ function Row({
           key={i}
           type="button"
           onClick={() => onOpen(offset + i)}
-          aria-label={`Open photo: ${p.alt ?? `photo ${offset + i + 1}`}`}
+          aria-label={a11y.openPhoto(p.alt ?? a11y.photoN(offset + i + 1))}
           className="group relative aspect-[4/3] w-[26rem] shrink-0 cursor-zoom-in overflow-hidden rounded-2xl bg-ink-2"
         >
           <Image

@@ -1,7 +1,9 @@
 import { CurrentYear } from "./current-year";
 import Link from "next/link";
 import { Logo } from "./logo";
-import { nav, site } from "@/lib/site";
+import { getSite } from "@/lib/site";
+import { localize, type Lang } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
 import { neighborhoods } from "@/data/neighborhoods";
 
 /**
@@ -9,7 +11,11 @@ import { neighborhoods } from "@/data/neighborhoods";
  * (roble sobre casa) como marca de agua, columnas de navegación, barrios y
  * contacto, y una línea legal con la licencia TREC.
  */
-export function Footer() {
+export function Footer({ lang }: { lang: Lang }) {
+  const site = getSite(lang);
+  const t = ui[lang];
+  const nav = t.nav;
+  const L = (href: string) => localize(lang, href);
   return (
     <footer className="relative overflow-hidden bg-ink text-bone">
       <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-[0.12]" />
@@ -22,7 +28,7 @@ export function Footer() {
               {site.tagline}
             </p>
             <p className="mt-4 max-w-sm text-[0.95rem] leading-relaxed text-bone/70">
-              A boutique brokerage in the heart of Austin. We say no to nine houses so you can say yes to one.
+              {t.footer.blurb}
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-5 gap-y-2">
               {site.social.map((s) => (
@@ -40,12 +46,12 @@ export function Footer() {
             </ul>
           </div>
 
-          <nav aria-label="Footer">
-            <h2 className="font-display text-lg italic text-amber-soft">Explore</h2>
+          <nav aria-label={t.footer.nav}>
+            <h2 className="font-display text-lg italic text-amber-soft">{t.footer.explore}</h2>
             <ul className="mt-4 space-y-1">
               {nav.map((n) => (
                 <li key={n.href}>
-                  <Link href={n.href} className="inline-flex h-9 items-center text-[0.95rem] text-bone/85 hover:text-bone">
+                  <Link href={L(n.href)} className="inline-flex h-9 items-center text-[0.95rem] text-bone/85 hover:text-bone">
                     {n.label}
                   </Link>
                 </li>
@@ -54,11 +60,11 @@ export function Footer() {
           </nav>
 
           <div>
-            <h2 className="font-display text-lg italic text-amber-soft">Neighborhoods</h2>
+            <h2 className="font-display text-lg italic text-amber-soft">{t.footer.neighborhoods}</h2>
             <ul className="mt-4 space-y-1">
               {neighborhoods.slice(0, 6).map((n) => (
                 <li key={n.slug}>
-                  <Link href={`/neighborhoods#${n.slug}`} className="inline-flex h-9 items-center text-[0.95rem] text-bone/85 hover:text-bone">
+                  <Link href={L(`/neighborhoods#${n.slug}`)} className="inline-flex h-9 items-center text-[0.95rem] text-bone/85 hover:text-bone">
                     {n.name}
                   </Link>
                 </li>
@@ -67,7 +73,7 @@ export function Footer() {
           </div>
 
           <div>
-            <h2 className="font-display text-lg italic text-amber-soft">Visit</h2>
+            <h2 className="font-display text-lg italic text-amber-soft">{t.footer.visit}</h2>
             <address className="mt-4 space-y-1 text-[0.95rem] not-italic leading-relaxed text-bone/85">
               <p>{site.address.street}</p>
               <p>
@@ -86,15 +92,15 @@ export function Footer() {
 
         <div className="mt-14 flex flex-col gap-3 border-t border-bone/10 pt-6 text-[0.82rem] text-bone/55 sm:flex-row sm:items-center sm:justify-between">
           <p>
-            © <CurrentYear /> {site.legalName}. {site.license}. Equal Housing Opportunity.
+            © <CurrentYear /> {site.legalName}. {site.license}. {t.footer.equalHousing}
           </p>
           <p>
             <a href="https://www.trec.texas.gov/forms/consumer-protection-notice" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-bone hover:underline">
-              TREC Consumer Protection Notice
+              {t.footer.trecNotice}
             </a>
             <span aria-hidden className="mx-3">/</span>
             <a href="https://www.trec.texas.gov/forms/information-about-brokerage-services" target="_blank" rel="noopener noreferrer" className="underline-offset-4 hover:text-bone hover:underline">
-              Information About Brokerage Services
+              {t.footer.trecServices}
             </a>
           </p>
         </div>

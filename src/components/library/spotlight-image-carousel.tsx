@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { useDragCarousel, dragTrackClassName } from "./use-drag-carousel";
 import { cn } from "@/lib/cn";
 import { Lightbox, useLightbox } from "@/components/site/lightbox";
+import { useUi } from "@/i18n/lang-context";
 
 export type SpotlightImage = { src: string; alt?: string };
 
@@ -28,6 +29,7 @@ export function SpotlightImageCarousel({
   /** Clases extra del wrapper (p. ej. fondo de banda). */
   className?: string;
 }) {
+  const a11y = useUi().a11y;
   const n = images.length;
   const slides = [...images, ...images, ...images]; // 3 copias para el loop
   // activa 70% + 2 peeks de 15% en desktop; casi full-width en móvil
@@ -94,7 +96,7 @@ export function SpotlightImageCarousel({
               <button
                 type="button"
                 tabIndex={active ? 0 : -1}
-                aria-label={active ? `Open photo: ${img.alt ?? `photo ${(i % n) + 1}`}` : `Go to photo ${(i % n) + 1}`}
+                aria-label={active ? a11y.openPhoto(img.alt ?? a11y.photoN((i % n) + 1)) : a11y.goToPhoto((i % n) + 1)}
                 onClick={() => active && lb.open(i % n)}
                 className={cn(
                   "relative block aspect-video w-full overflow-hidden rounded-2xl bg-ink-2 transition-[opacity,box-shadow] duration-400",
@@ -126,7 +128,7 @@ export function SpotlightImageCarousel({
                 key={i}
                 type="button"
                 onClick={() => goToDom(n + i)}
-                aria-label={`Photo ${i + 1}`}
+                aria-label={a11y.photoN(i + 1)}
                 className={cn(
                   "h-2 cursor-pointer rounded-full transition-all duration-300",
                   i === cur ? "w-6 bg-amber-deep" : "w-2 bg-ink/20 hover:bg-ink/35",
@@ -148,10 +150,11 @@ export function SpotlightImageCarousel({
 }
 
 function ArrowButton({ dir, onClick }: { dir: "left" | "right"; onClick: () => void }) {
+  const a11y = useUi().a11y;
   return (
     <button
       onClick={onClick}
-      aria-label={dir === "left" ? "Previous photo" : "Next photo"}
+      aria-label={dir === "left" ? a11y.prevPhoto : a11y.nextPhoto}
       className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-full border border-ink/15 bg-bone text-ink shadow-sm transition hover:bg-paper-2"
     >
       {dir === "left" ? "←" : "→"}

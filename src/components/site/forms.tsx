@@ -2,6 +2,7 @@
 
 import { useId, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useUi } from "@/i18n/lang-context";
 
 export type FormField = {
   name: string;
@@ -21,6 +22,7 @@ export type FormField = {
 
 function Field({ field, tone }: { field: FormField; tone: "dark" | "light" }) {
   const id = useId();
+  const t = useUi();
   const base = cn(
     "w-full rounded-xl border px-4 py-3.5 text-[0.95rem] focus:outline-none focus:ring-2 focus:ring-amber",
     tone === "dark"
@@ -31,7 +33,7 @@ function Field({ field, tone }: { field: FormField; tone: "dark" | "light" }) {
   const label = (
     <label htmlFor={id} className="sr-only">
       {field.label}
-      {field.required ? " (required)" : ""}
+      {field.required ? t.forms.required : ""}
     </label>
   );
   if (field.type === "textarea") {
@@ -83,10 +85,10 @@ function Field({ field, tone }: { field: FormField; tone: "dark" | "light" }) {
 
 export function ContactForm({
   fields,
-  submitLabel = "Send message",
+  submitLabel,
   tone = "dark",
-  successTitle = "Thank you. We read every message ourselves.",
-  successText = "Expect a reply from a person, not a bot, within one business day.",
+  successTitle,
+  successText,
 }: {
   fields: FormField[];
   submitLabel?: string;
@@ -94,12 +96,13 @@ export function ContactForm({
   successTitle?: string;
   successText?: string;
 }) {
+  const t = useUi();
   const [sent, setSent] = useState(false);
   if (sent) {
     return (
       <div role="status" aria-live="polite" className={cn("rounded-2xl border p-6", tone === "dark" ? "border-bone/20 bg-bone/10 text-bone" : "border-ink/10 bg-paper-2 text-ink")}>
-        <p className="font-display text-2xl">{successTitle}</p>
-        <p className={cn("mt-2 text-[0.95rem] leading-relaxed", tone === "dark" ? "text-bone/75" : "text-ink-soft")}>{successText}</p>
+        <p className="font-display text-2xl">{successTitle ?? t.forms.successTitle}</p>
+        <p className={cn("mt-2 text-[0.95rem] leading-relaxed", tone === "dark" ? "text-bone/75" : "text-ink-soft")}>{successText ?? t.forms.successText}</p>
       </div>
     );
   }
@@ -121,25 +124,26 @@ export function ContactForm({
           tone === "dark" ? "bg-bone text-ink hover:bg-amber" : "bg-ink text-bone hover:bg-amber-deep",
         )}
       >
-        {submitLabel}
+        {submitLabel ?? t.forms.send}
       </button>
     </form>
   );
 }
 
 export function NewsletterForm({
-  placeholder = "Your email",
-  buttonLabel = "Subscribe",
+  placeholder,
+  buttonLabel,
 }: {
   placeholder?: string;
   buttonLabel?: string;
 }) {
   const id = useId();
+  const t = useUi();
   const [sent, setSent] = useState(false);
   if (sent) {
     return (
       <p role="status" aria-live="polite" className="mt-7 max-w-xl rounded-xl border border-bone/20 bg-bone/10 px-5 py-4 font-display text-lg text-bone">
-        You are on the list. The next letter goes out on the first of the month.
+        {t.forms.newsletterDone}
       </p>
     );
   }
@@ -152,7 +156,7 @@ export function NewsletterForm({
       className="mt-7 flex max-w-xl flex-col gap-3 sm:flex-row"
     >
       <label htmlFor={id} className="sr-only">
-        Email address
+        {t.forms.emailLabel}
       </label>
       <input
         id={id}
@@ -160,14 +164,14 @@ export function NewsletterForm({
         name="email"
         required
         autoComplete="email"
-        placeholder={placeholder}
+        placeholder={placeholder ?? t.forms.emailPlaceholder}
         className="h-12 flex-1 rounded-xl border border-bone/20 bg-bone px-4 text-[0.95rem] text-ink placeholder:text-ink-soft/80 focus:outline-none focus:ring-2 focus:ring-amber"
       />
       <button
         type="submit"
         className="h-12 shrink-0 cursor-pointer rounded-xl border border-bone/30 bg-bone/10 px-7 font-display text-[0.95rem] font-semibold text-bone backdrop-blur transition hover:bg-amber hover:text-ink"
       >
-        {buttonLabel}
+        {buttonLabel ?? t.forms.subscribe}
       </button>
     </form>
   );

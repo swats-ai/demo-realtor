@@ -22,7 +22,7 @@ export function ImageFormBand({
   title,
   highlight,
   fields,
-  submitLabel = "Send message",
+  submitLabel,
   intro,
 }: {
   /** Foto de fondo full-bleed. */

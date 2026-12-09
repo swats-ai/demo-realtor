@@ -17,7 +17,7 @@ export const testimonials: Testimonial[] = [
   },
   {
     quote:
-      "Theo priced our house eighty thousand above what two other brokers suggested and got it in nine days. I still do not know how, and I have stopped asking.",
+      "Theo priced our house 1.6 million pesos above what two other brokers suggested and got it in nine days. I still do not know how, and I have stopped asking.",
     name: "Marcus Whitfield",
     detail: "Sold in Westlake Hills",
     image: img.clientMarcus,

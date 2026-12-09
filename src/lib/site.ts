@@ -1,5 +1,8 @@
 /* Identidad y datos globales del sitio. */
 
+import type { Lang } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
 export const site = {
   name: "Sabine & Oak",
   legalName: "Sabine & Oak Realty, LLC",
@@ -34,3 +37,6 @@ export const nav = [
   { label: "Journal", href: "/blog" },
   { label: "Contact", href: "/contact" },
 ] as const;
+
+/** Datos del sitio con los textos (lema, descripción, horario, licencia) en el idioma dado. */
+export const getSite = (lang: Lang) => ({ ...site, ...ui[lang].site });

@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
 import { ButtonLink } from "./ui";
 import { cn } from "@/lib/cn";
+import { useUi } from "@/i18n/lang-context";
 
 export type HeroSlide = {
   image: string;
@@ -38,6 +39,7 @@ export function HeroSliderMinimal({
   /** Auto-avance; pasa 0 para desactivarlo. */
   intervalMs?: number;
 }) {
+  const a11y = useUi().a11y;
   const [i, setI] = useState(0);
   const [paused, setPaused] = useState(false);
   const [reduced, setReduced] = useState(false);
@@ -68,7 +70,7 @@ export function HeroSliderMinimal({
     <section
       data-hero
       aria-roledescription="carousel"
-      aria-label="Featured homes"
+      aria-label={a11y.featuredHomes}
       className="hero-vh relative bg-ink text-bone"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
@@ -140,7 +142,7 @@ export function HeroSliderMinimal({
             {cta ? <ButtonLink href={cta.href}>{cta.label}</ButtonLink> : null}
             {cur.href ? (
               <ButtonLink href={cur.href} tone="ghost-dark">
-                See this home
+                {a11y.seeHome}
               </ButtonLink>
             ) : null}
           </div>
@@ -156,7 +158,7 @@ export function HeroSliderMinimal({
                 key={idx}
                 type="button"
                 onClick={() => setI(idx)}
-                aria-label={`Go to slide ${idx + 1}: ${s.navLabel ?? s.title}`}
+                aria-label={a11y.goToSlide(idx + 1, s.navLabel ?? s.title)}
                 aria-current={idx === i ? "true" : undefined}
                 className="pointer-events-auto group relative h-8 w-14 cursor-pointer"
               >
@@ -184,7 +186,7 @@ export function HeroSliderMinimal({
               <button
                 type="button"
                 onClick={() => go(-1)}
-                aria-label={`Previous: ${prev.navLabel ?? prev.title}`}
+                aria-label={a11y.prev(prev.navLabel ?? prev.title)}
                 className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-bone/45 text-bone backdrop-blur-sm transition-colors hover:border-bone hover:bg-bone hover:text-ink"
               >
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>
@@ -194,7 +196,7 @@ export function HeroSliderMinimal({
               <button
                 type="button"
                 onClick={() => go(1)}
-                aria-label={`Next: ${next.navLabel ?? next.title}`}
+                aria-label={a11y.next(next.navLabel ?? next.title)}
                 className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-full border border-bone/45 text-bone backdrop-blur-sm transition-colors hover:border-bone hover:bg-bone hover:text-ink"
               >
                 <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>

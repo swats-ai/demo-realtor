@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
 import type { VideoSource } from "@/data/listings";
+import { useUi } from "@/i18n/lang-context";
 
 /**
  * VideoPoster — poster con botón de play custom encima. Al pulsar abre un
@@ -16,7 +17,7 @@ export function VideoPoster({
   video,
   poster,
   title,
-  label = "Play video",
+  label,
   className,
   aspectClassName = "aspect-video",
   rounded = "rounded-2xl",
@@ -32,6 +33,7 @@ export function VideoPoster({
   aspectClassName?: string;
   rounded?: string;
 }) {
+  const a11y = useUi().a11y;
   const [open, setOpen] = useState(false);
   const playRef = useRef<HTMLButtonElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -74,7 +76,7 @@ export function VideoPoster({
           ref={playRef}
           type="button"
           onClick={() => setOpen(true)}
-          aria-label={`${label}: ${title}`}
+          aria-label={`${label ?? a11y.playVideo}: ${title}`}
           className="absolute inset-0 flex cursor-pointer flex-col items-center justify-center gap-4 text-bone"
         >
           <span className="relative grid size-20 place-items-center rounded-full bg-bone/95 text-ink shadow-[0_20px_50px_-20px_rgba(0,0,0,0.6)] transition-transform duration-300 group-hover:scale-110 sm:size-24">
@@ -102,7 +104,7 @@ export function VideoPoster({
                   ref={closeRef}
                   type="button"
                   onClick={() => setOpen(false)}
-                  aria-label="Close video"
+                  aria-label={a11y.closeVideo}
                   className="flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-full border border-bone/40 transition hover:bg-bone hover:text-ink"
                 >
                   <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>

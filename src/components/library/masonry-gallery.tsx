@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState, useSyncExternalStore } from "react";
 import { cn } from "@/lib/cn";
 import { Lightbox, useLightbox } from "@/components/site/lightbox";
+import { useUi } from "@/i18n/lang-context";
 
 export type MasonryPhoto = {
   src: string;
@@ -52,6 +53,7 @@ const GAP = 20; // px (gap-5)
  * Cada foto abre el Lightbox a pantalla completa.
  */
 export function MasonryGallery({ photos, className }: { photos: MasonryPhoto[]; className?: string }) {
+  const a11y = useUi().a11y;
   const cols = useSyncExternalStore(subscribe, getCols, () => 4);
   const lb = useLightbox();
   const ref = useRef<HTMLDivElement>(null);
@@ -110,7 +112,7 @@ export function MasonryGallery({ photos, className }: { photos: MasonryPhoto[]; 
                   key={`${p.src}-${idx}`}
                   type="button"
                   onClick={() => lb.open(idx)}
-                  aria-label={`Open photo: ${p.alt ?? `photo ${idx + 1}`}`}
+                  aria-label={a11y.openPhoto(p.alt ?? a11y.photoN(idx + 1))}
                   style={{ flex: `${h} 1 0px` }}
                   className="group relative min-h-0 w-full cursor-zoom-in overflow-hidden rounded-xl bg-ink-2"
                 >

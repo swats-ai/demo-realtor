@@ -19,8 +19,8 @@ export function NewsletterBand({
   children,
   image,
   imageAlt = "",
-  placeholder = "Your email",
-  buttonLabel = "Subscribe",
+  placeholder,
+  buttonLabel,
   note,
 }: {
   title: string;

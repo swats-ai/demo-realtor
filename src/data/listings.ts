@@ -12,6 +12,7 @@ export type Listing = {
   neighborhood: string;
   /** Optional: only set when the home sits in one of our eight profiled neighborhoods. */
   neighborhoodSlug?: string;
+  /** Precio original en dólares; se muestra convertido a pesos (src/i18n/money.ts). */
   price: number;
   status: "for-sale" | "pending" | "sold" | "coming-soon";
   type: "house" | "condo" | "land";
@@ -489,12 +490,3 @@ export const listings: Listing[] = [
 export const getListing = (slug: string) => listings.find((l) => l.slug === slug);
 export const featuredListings = listings.filter((l) => l.featured);
 
-export const formatPrice = (n: number) =>
-  new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(n);
-
-export const statusLabel: Record<Listing["status"], string> = {
-  "for-sale": "For sale",
-  pending: "Under contract",
-  sold: "Sold",
-  "coming-soon": "Coming soon",
-};

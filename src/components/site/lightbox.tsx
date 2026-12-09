@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/cn";
+import { useUi } from "@/i18n/lang-context";
 
 export type LightboxItem = { src: string; alt: string; caption?: string };
 
@@ -25,6 +26,7 @@ export function Lightbox({
   onClose: () => void;
   onIndexChange: (i: number) => void;
 }) {
+  const a11y = useUi().a11y;
   const open = index !== null;
   const count = items.length;
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -86,7 +88,7 @@ export function Lightbox({
       ref={dialogRef}
       role="dialog"
       aria-modal="true"
-      aria-label={`Photo ${index + 1} of ${count}: ${item.alt}`}
+      aria-label={a11y.photoOf(index + 1, count, item.alt)}
       className="fixed inset-0 z-[100] flex flex-col bg-ink/95 text-bone backdrop-blur-sm animate-[fade-up_0.25s_ease-out_both]"
       onClick={(e) => e.target === e.currentTarget && onClose()}
       onTouchStart={(e) => (touchX.current = e.touches[0].clientX)}
@@ -107,7 +109,7 @@ export function Lightbox({
           ref={closeRef}
           type="button"
           onClick={onClose}
-          aria-label="Close photo viewer"
+          aria-label={a11y.closeViewer}
           className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-bone/40 transition hover:bg-bone hover:text-ink"
         >
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>
@@ -134,7 +136,7 @@ export function Lightbox({
             <button
               type="button"
               onClick={() => go(-1)}
-              aria-label="Previous photo"
+              aria-label={a11y.prevPhoto}
               className="absolute left-3 top-1/2 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-bone/40 bg-ink/40 backdrop-blur transition hover:bg-bone hover:text-ink sm:left-6"
             >
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>
@@ -144,7 +146,7 @@ export function Lightbox({
             <button
               type="button"
               onClick={() => go(1)}
-              aria-label="Next photo"
+              aria-label={a11y.nextPhoto}
               className="absolute right-3 top-1/2 flex size-12 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-bone/40 bg-ink/40 backdrop-blur transition hover:bg-bone hover:text-ink sm:right-6"
             >
               <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth={1.75} aria-hidden>

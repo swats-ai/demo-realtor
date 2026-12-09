@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/cn";
+import { useUi } from "@/i18n/lang-context";
 
 export type TocItem = { id: string; text: string; level: 2 | 3 };
 
@@ -10,6 +11,7 @@ export type TocItem = { id: string; text: string; level: 2 | 3 };
  * marca la sección activa con IntersectionObserver sobre los headings.
  */
 export function PostToc({ items }: { items: TocItem[] }) {
+  const label = useUi().toc;
   const [active, setActive] = useState<string>(items[0]?.id ?? "");
 
   useEffect(() => {
@@ -27,8 +29,8 @@ export function PostToc({ items }: { items: TocItem[] }) {
   }, [items]);
 
   return (
-    <nav aria-label="In this article">
-      <p className="font-display text-lg italic text-amber-deep">In this article</p>
+    <nav aria-label={label}>
+      <p className="font-display text-lg italic text-amber-deep">{label}</p>
       <ol className="mt-3 border-l border-ink/10">
         {items.map((it) => {
           const on = it.id === active;

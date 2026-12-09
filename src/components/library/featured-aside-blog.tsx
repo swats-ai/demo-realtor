@@ -63,6 +63,7 @@ export function FeaturedAsideBlog({
   featured,
   posts,
   featuredSide = "left",
+  readMoreLabel = "Read more",
 }: {
   eyebrow?: string;
   title?: string;
@@ -73,6 +74,8 @@ export function FeaturedAsideBlog({
   /** Posts secundarios de la lista lateral. */
   posts: BlogPost[];
   featuredSide?: "left" | "right";
+  /** Texto del enlace del post destacado. */
+  readMoreLabel?: string;
 }) {
   return (
     <section className="bg-paper py-20 sm:py-24">
@@ -117,7 +120,7 @@ export function FeaturedAsideBlog({
                 </p>
               ) : null}
               <span className="mt-5 inline-flex items-center gap-2 font-display text-sm font-bold text-amber-deep">
-                Read more
+                {readMoreLabel}
                 <span aria-hidden className="transition-transform duration-300 group-hover:translate-x-1">
                   →
                 </span>
