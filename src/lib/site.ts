@@ -7,8 +7,8 @@ export const site = {
   description:
     "A boutique Austin brokerage that pairs neighborhood fluency with patient, data-backed advice. Homes across Bouldin Creek, Travis Heights, Clarksville, Mueller, Tarrytown and the Hill Country.",
   url: "https://sabineandoak.example.com",
-  phone: "(512) 555-0148",
-  phoneHref: "tel:+15125550148",
+  phone: "(811) 255-2009",
+  phoneHref: "tel:8112552009",
   email: "hello@sabineandoak.com",
   address: {
     street: "1204 Sabine Street, Suite 200",

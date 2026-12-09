@@ -18,7 +18,7 @@ export const agents: Agent[] = [
     role: "Broker and founder",
     bio: "Marisol grew up three blocks from the office, on a street that has since been renamed twice. Twenty-one years and roughly six hundred closings later, she still walks every listing before she prices it.",
     image: img.marisol,
-    phone: "(512) 555-0148",
+    phone: "(811) 255-2009",
     email: "marisol@sabineandoak.com",
     focus: ["Central Austin", "Historic homes", "Negotiation"],
   },
