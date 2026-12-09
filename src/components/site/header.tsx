@@ -56,7 +56,7 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-20 w-full max-w-[100rem] items-center justify-between gap-6 px-5 sm:px-8">
-        <Logo />
+        <Logo tone={solid && !open ? "dark" : "light"} />
 
         <nav aria-label="Primary" className="hidden lg:block">
           <ul className="flex items-center gap-1">

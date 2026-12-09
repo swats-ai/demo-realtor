@@ -13,12 +13,11 @@ export function Footer() {
   return (
     <footer className="relative overflow-hidden bg-ink text-bone">
       <div aria-hidden className="grain pointer-events-none absolute inset-0 opacity-[0.12]" />
-      <div aria-hidden className="brand-emblem pointer-events-none absolute -bottom-16 -right-10 h-[26rem] w-[26rem] text-bone/[0.05] sm:-right-4 lg:h-[34rem] lg:w-[34rem]" />
 
       <div className="relative mx-auto w-full max-w-[100rem] px-5 pb-10 pt-16 sm:px-8 sm:pt-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1.2fr]">
           <div>
-            <Logo markClassName="size-12" />
+            <Logo imageClassName="h-16" />
             <p className="font-display mt-6 max-w-sm text-balance text-2xl font-normal leading-tight">
               {site.tagline}
             </p>

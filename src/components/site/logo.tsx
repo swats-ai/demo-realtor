@@ -1,33 +1,39 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { site } from "@/lib/site";
 
 /**
- * Logo — marca (roble bajo un gablete, generada con Recraft V3 SVG vía
- * Replicate) + wordmark en Fraunces. La marca es un SVG usado como máscara
- * CSS, así que hereda `currentColor` y sirve en claro y oscuro.
+ * Logo — wordmark de Marela Agencia Inmobiliaria (archivos del cliente,
+ * recortados y en WebP). Hay dos versiones: oscura para fondos claros y
+ * blanca para fondos oscuros; `tone` elige cuál según el fondo.
  */
+const LOGO_NAME = "Marela Agencia Inmobiliaria";
+
 export function Logo({
   className,
-  markClassName = "size-10",
-  withText = true,
+  imageClassName = "h-11",
+  tone = "light",
 }: {
   className?: string;
-  markClassName?: string;
-  withText?: boolean;
+  imageClassName?: string;
+  /** "light" = logo blanco (fondo oscuro), "dark" = logo oscuro (fondo claro). */
+  tone?: "light" | "dark";
 }) {
   return (
     <Link
       href="/"
-      aria-label={`${site.name}, home`}
-      className={cn("inline-flex items-center gap-3 text-current", className)}
+      aria-label={`${LOGO_NAME}, home`}
+      className={cn("inline-flex items-center text-current", className)}
     >
-      <span aria-hidden className={cn("brand-mark shrink-0", markClassName)} />
-      {withText ? (
-        <span className="font-display text-[1.45rem] font-medium leading-none tracking-[-0.01em]">
-          Sabine <span className="italic font-normal">&amp;</span> Oak
-        </span>
-      ) : null}
+      <Image
+        src={tone === "dark" ? "/brand/marela-logo.webp" : "/brand/marela-logo-white.webp"}
+        alt={LOGO_NAME}
+        width={1200}
+        height={350}
+        priority
+        sizes="240px"
+        className={cn("w-auto", imageClassName)}
+      />
     </Link>
   );
 }
