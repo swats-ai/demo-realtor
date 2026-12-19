@@ -34,7 +34,7 @@ const copy = {
     who: {
       eyebrow: "Quiénes somos",
       title: "Decimos que no a nueve casas para que tú puedas decir que sí a una.",
-      alt: "Marisol Reyes, corredora y fundadora, en el porche de un bungalow en Bouldin Creek",
+      alt: "Retrato de Marisol Reyes, corredora y fundadora, sonriendo al aire libre frente a un fondo de árboles",
       statValue: "21 años",
       statLabel: "recorriendo las calles de Austin antes de ponerle precio a una sola casa",
       team: "Conoce al equipo",
@@ -113,7 +113,7 @@ const copy = {
     who: {
       eyebrow: "Who we are",
       title: "We say no to nine houses so you can say yes to one.",
-      alt: "Marisol Reyes, broker and founder, on the porch of a Bouldin Creek bungalow",
+      alt: "Portrait of Marisol Reyes, broker and founder, smiling outdoors against a backdrop of trees",
       statValue: "21 yrs",
       statLabel: "walking Austin's streets before pricing a single one of them",
       team: "Meet the team",
@@ -225,7 +225,7 @@ export default async function HomePage({ params }: PageProps<"/[lang]">) {
       <EditorialSplit
         eyebrow={c.who.eyebrow}
         title={c.who.title}
-        image={img.marisol}
+        image="/team/marisol-reyes.webp"
         imageAlt={c.who.alt}
         imagePos="object-top"
         stat={{ value: c.who.statValue, label: c.who.statLabel }}

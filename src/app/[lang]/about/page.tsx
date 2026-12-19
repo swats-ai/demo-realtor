@@ -30,7 +30,7 @@ const copy = {
     founder: {
       eyebrow: "La fundadora",
       title: "Marisol creció a tres cuadras de la oficina.",
-      alt: "Marisol Reyes, corredora y fundadora",
+      alt: "Retrato de Marisol Reyes, corredora y fundadora, sonriendo al aire libre frente a un fondo de árboles",
       statLabel: "cierres, y cada propiedad la recorrimos en persona primero",
       cta: "Trabaja con Marisol",
       p1: "En una calle que desde entonces ha cambiado de nombre dos veces. Obtuvo su licencia en 2005, abrió Sabine & Oak en 2012 y ha rechazado tres ofertas para vender la firma a inmobiliarias más grandes, la última durante una comida muy buena.",
@@ -92,7 +92,7 @@ const copy = {
     founder: {
       eyebrow: "The founder",
       title: "Marisol grew up three blocks from the office.",
-      alt: "Marisol Reyes, broker and founder",
+      alt: "Portrait of Marisol Reyes, broker and founder, smiling outdoors against a backdrop of trees",
       statLabel: "closings, every one of them walked in person first",
       cta: "Work with Marisol",
       p1: "On a street that has been renamed twice since. She got her license in 2005, opened Sabine & Oak in 2012, and has turned down three offers to sell the firm to larger brokerages, the last one over a very good lunch.",
@@ -162,7 +162,7 @@ export default async function AboutPage({ params }: PageProps<"/[lang]/about">) 
       <EditorialSplit
         eyebrow={c.founder.eyebrow}
         title={c.founder.title}
-        image={img.marisol}
+        image="/team/marisol-reyes.webp"
         imageAlt={c.founder.alt}
         imagePos="object-top"
         stat={{ value: "612", label: c.founder.statLabel }}
