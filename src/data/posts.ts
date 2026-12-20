@@ -28,6 +28,40 @@ export type Post = {
 
 export const posts: Post[] = [
   {
+    slug: "international-home-rental-trends",
+    title: "Renting across borders: the trends reshaping international home rentals",
+    excerpt:
+      "The rules are tightening, the stays are getting longer and the guests are bringing laptops. Here is what is changing in rentals around the world, and what it means for an owner in Austin.",
+    category: "Market",
+    date: "2026-12-20",
+    readingTime: "7 min read",
+    image: img.apartment,
+    alt: "A bright furnished apartment with corner windows looking out over rooftops and water",
+    authorSlug: "theo-lindqvist",
+    blocks: [
+      { type: "p", text: "More of our clients now own, or want to own, a home in a second country. Some are Austin families looking at a house near the beach in Mexico. Others live abroad and are buying here, with a plan to rent the house until they move in. Either way, the question we hear is the same: what is happening to rentals out there? The honest answer is that the market is changing faster than the listings suggest. Here are the trends we are watching, and the ones we think will last." },
+      { type: "h2", id: "the-rules-are-catching-up", text: "The rules are catching up with the platforms" },
+      { type: "p", text: "For a decade, short-term rentals grew faster than the laws written for them. That gap is closing almost everywhere. Amsterdam caps whole-home rentals at thirty nights a year. New York City ended most stays under thirty days in 2023 unless the host lives in the home. Barcelona has said it will not renew roughly ten thousand tourist apartment licenses when they expire in 2028. Mexico City now requires hosts to register and limits short-term use to about half the year. The direction is the same on every continent: cities want housing for the people who live there first, and for visitors second." },
+      { type: "h3", id: "registration-is-the-new-normal", text: "Registration is becoming the norm" },
+      { type: "p", text: "Since May 2026, a European Union rule asks booking platforms to share data with local authorities and, wherever a city or region runs a registration scheme, to show the host's registration number on the listing. A listing without one can be taken down. Registries like it are spreading across Latin America and the United States, and Austin has licensed short-term rentals for years. The practical lesson is simple: before you buy abroad for rental income, find out whether the home can be registered for the use you have in mind, and treat the answer as part of the price." },
+      { type: "h2", id: "stays-are-getting-longer", text: "Stays are getting longer" },
+      { type: "p", text: "The fastest-growing part of the market is not the weekend getaway. It is the stay of one to six months. Remote work turned the furnished apartment into a home office with a view, and a long list of countries now offer visas built for people who earn their living somewhere else: Spain, Portugal, Colombia and Costa Rica among them. These guests care more about a reliable connection and a real desk than about a hot tub. For owners, the monthly stay also tends to sit outside the strictest nightly rules, which is part of why so many hosts are moving toward it." },
+      { type: "h2", id: "what-the-new-guest-expects", text: "What the new guest expects" },
+      { type: "p", text: "Longer stays change what a rental has to offer. The checklist we hear from owners who host internationally has shifted from amenities to the basics, done well." },
+      { type: "ul", items: ["Fast, reliable internet, listed with its real speed and ideally a backup.", "A proper place to work: a desk, a good chair and light that is not behind the screen.", "A full kitchen and a washer, because nobody eats out for three months.", "Flexible terms: monthly rates, simple extensions and fair deposit rules.", "A neighborhood that works on foot, with groceries, transit and somewhere to walk in the evening."] },
+      { type: "image", src: img.loft, alt: "A sunlit apartment living room with a gray sofa, a work desk and chair, and plants by the window", caption: "The new guest checks the internet speed before the photos. Then they ask where the closest good coffee is." },
+      { type: "h2", id: "currency-and-distance", text: "Currency and distance are part of the return" },
+      { type: "p", text: "An international rental earns in one currency and often pays its owner's bills in another. When the peso, the euro or the dollar moves, the same year of rent can look like a good return or a poor one. Distance matters just as much. Someone has to answer the midnight call, meet the plumber and check the home between guests, and that someone usually takes a share of the rent. We suggest clients run the numbers twice: once at today's exchange rate, and once at a rate that works against them." },
+      { type: "h3", id: "owning-across-the-border", text: "Owning across the border" },
+      { type: "p", text: "Buying abroad comes with its own paperwork. In Mexico, a foreign buyer near the coast or the border holds the home through a bank trust called a fideicomiso rather than in their own name. In the United States, a foreign owner who rents out a home files a US tax return on the rent, and when they sell, part of the price is usually withheld at closing until the taxes are settled. None of this is a reason to stay home. It is a reason to bring in a local attorney and a cross-border accountant before the offer, not after." },
+      { type: "h2", id: "what-it-means-for-austin", text: "What it means for an Austin owner" },
+      { type: "p", text: "Austin sits in this story from both sides. Our clients buy abroad, and the city draws relocating professionals, visiting faculty and international families who need a furnished home for a few months, not a hotel for a weekend. A well-located house that suits a monthly tenant, close to the employers, the hospitals and the university, is often a steadier business than a festival rental, and it fits more comfortably within local rules. We think that is where the most durable rental demand is heading, here and abroad." },
+      { type: "quote", text: "Every city is asking the same question: who is the housing for? The owners who do well are the ones who answer it before the city does.", cite: "Theo Lindqvist" },
+      { type: "h2", id: "before-you-buy-abroad", text: "Before you buy a rental in another country" },
+      { type: "p", text: "Start with the rules, not the view. Confirm with the local authority that the home can be rented the way you plan, for the length of stay you plan. Underwrite it as a monthly rental even if you hope to host by the night, and run the return at a weaker exchange rate. Find the person who will look after the home before you find the home. If it still works after all that, you have a property that can carry itself through a rule change. If it only works on a perfect calendar under today's rules, it is worth waiting for a better one. We are always glad to talk it through over coffee." },
+    ],
+  },
+  {
     slug: "rental-property-loans-options-and-strategies",
     title: "Rental property loans: your options, and the strategy behind each",
     excerpt:
